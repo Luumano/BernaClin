@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Clock3, Instagram, Menu, MessageCircle, Sparkles, Star, X } from "lucide-react";
 
@@ -6,26 +6,26 @@ import { ArrowUpRight, ChevronLeft, ChevronRight, Clock3, Instagram, Menu, Messa
 import clinicData from "./data/clinicData.json";
 
 // Imports das imagens de resultados
-import antes1 from "../assests/resultados/antes1.png";
-import depois1 from "../assests/resultados/depois1.png";
-import antes2 from "../assests/resultados/antes2.png";
-import depois2 from "../assests/resultados/depois2.png";
-import antes3 from "../assests/resultados/antes3.png";
-import depois3 from "../assests/resultados/depois3.png";
-import antes4 from "../assests/resultados/antes4.png";
-import depois4 from "../assests/resultados/depois4.png";
-import antes5 from "../assests/resultados/antes5.png";
-import depois5 from "../assests/resultados/depois5.png";
-import antes6 from "../assests/resultados/antes6.png";
-import depois6 from "../assests/resultados/depois6.png";
-import antes7 from "../assests/resultados/antes7.png";
-import depois7 from "../assests/resultados/depois7.png";
-import antes8 from "../assests/resultados/antes8.png";
-import depois8 from "../assests/resultados/depois8.png";
-import antes9 from "../assests/resultados/antes9.png";
-import depois9 from "../assests/resultados/depois9.png";
-import antes10 from "../assests/resultados/antes10.png";
-import depois10 from "../assests/resultados/depois10.png";
+import antes1 from "../assests/resultados/optimized/antes1.jpg";
+import depois1 from "../assests/resultados/optimized/depois1.jpg";
+import antes2 from "../assests/resultados/optimized/antes2.jpg";
+import depois2 from "../assests/resultados/optimized/depois2.jpg";
+import antes3 from "../assests/resultados/optimized/antes3.jpg";
+import depois3 from "../assests/resultados/optimized/depois3.jpg";
+import antes4 from "../assests/resultados/optimized/antes4.jpg";
+import depois4 from "../assests/resultados/optimized/depois4.jpg";
+import antes5 from "../assests/resultados/optimized/antes5.jpg";
+import depois5 from "../assests/resultados/optimized/depois5.jpg";
+import antes6 from "../assests/resultados/optimized/antes6.jpg";
+import depois6 from "../assests/resultados/optimized/depois6.jpg";
+import antes7 from "../assests/resultados/optimized/antes7.jpg";
+import depois7 from "../assests/resultados/optimized/depois7.jpg";
+import antes8 from "../assests/resultados/optimized/antes8.jpg";
+import depois8 from "../assests/resultados/optimized/depois8.jpg";
+import antes9 from "../assests/resultados/optimized/antes9.jpg";
+import depois9 from "../assests/resultados/optimized/depois9.jpg";
+import antes10 from "../assests/resultados/optimized/antes10.jpg";
+import depois10 from "../assests/resultados/optimized/depois10.jpg";
 import "./styles.css";
 
 const services = clinicData.services;
@@ -50,6 +50,7 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [testimonial, setTestimonial] = useState(0);
   const [servicePage, setServicePage] = useState(0);
+  const swipeStart = useRef(null);
 
   const getServicesPerPage = () => {
     if (window.innerWidth <= 600) return 1;
@@ -83,6 +84,35 @@ function App() {
     resultPage * resultsPerPage + resultsPerPage
   );
 
+  const changeServicePage = (direction) => {
+    setServicePage((currentPage) => (currentPage + direction + totalServicePages) % totalServicePages);
+  };
+
+  const changeResultPage = (direction) => {
+    setResultPage((currentPage) => (currentPage + direction + totalResultPages) % totalResultPages);
+  };
+
+  const handleCarouselPointerDown = (event) => {
+    if (!event.isPrimary) return;
+    swipeStart.current = { x: event.clientX, y: event.clientY };
+  };
+
+  const handleCarouselPointerUp = (event, changePage) => {
+    const start = swipeStart.current;
+    swipeStart.current = null;
+    if (!start) return;
+
+    const deltaX = event.clientX - start.x;
+    const deltaY = event.clientY - start.y;
+    if (Math.abs(deltaX) < 48 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+
+    changePage(deltaX < 0 ? 1 : -1);
+  };
+
+  const handleCarouselPointerCancel = () => {
+    swipeStart.current = null;
+  };
+
   useEffect(() => {
     const handleResize = () => {
       setResultsPerPage(getResultsPerPage());
@@ -103,6 +133,7 @@ function App() {
   useEffect(() => {
     const handleResize = () => {
       setServicesPerPage(getServicesPerPage());
+      setServicePage(0);
     };
 
     window.addEventListener("resize", handleResize);
@@ -179,7 +210,7 @@ function App() {
         <section className="section about" id="sobre">
           <div className="container split">
             <div className="section-image portrait-placeholder">
-              <img src="./imagens/clinica.png" alt="Clinica" className="image" />
+              <img src="./imagens/optimized/clinica.jpg" alt="Clínica BernaClin" className="image" loading="lazy" decoding="async" />
               <span className="image-tag">Beleza / Cuidado</span>
             </div>
             <div className="section-copy">
@@ -205,17 +236,22 @@ function App() {
               </div>
             </div>
 
-            <div className="service-grid">
+            <div
+              className="service-grid"
+              onPointerDown={handleCarouselPointerDown}
+              onPointerUp={(event) => handleCarouselPointerUp(event, changeServicePage)}
+              onPointerCancel={handleCarouselPointerCancel}
+            >
               {visibleServices.map((service, i) => (
                 <article className="service-card" key={service.title}>
                   <div className="service-art">
-                    <img src={service.image} alt={service.title} />
+                    <img src={service.image} alt={service.title} loading="lazy" decoding="async" />
                     <span>{String(servicePage * servicesPerPage + i + 1).padStart(2, "0")}</span>
                   </div>
                   <div className="service-body">
                     <div className="service-top">
                       <span>{service.short}</span>
-                      <img src="./imagens/logo.png" alt="logo" className="imagelo" />
+                      <img src="./imagens/logo.png" alt="Logo BernaClin" className="imagelo" loading="lazy" decoding="async" />
                     </div>
                     <h3>{service.title}</h3>
                     <p>{service.description}</p>
@@ -228,6 +264,7 @@ function App() {
                 </article>
               ))}
             </div>
+            <p className="swipe-hint">Deslize para ver outros serviços</p>
           </div>
         </section>
 
@@ -240,15 +277,22 @@ function App() {
               </div>
               <p>Na BernaClin, acreditamos no poder da transformação. Nosso compromisso em realçar a beleza natural e a confiança é exemplificado pelos resultados incríveis alcançados por nossos clientes.</p>
             </div>
-            <div className="gallery" key={resultPage}>
+            <div
+              className="gallery"
+              key={resultPage}
+              onPointerDown={handleCarouselPointerDown}
+              onPointerUp={(event) => handleCarouselPointerUp(event, changeResultPage)}
+              onPointerCancel={handleCarouselPointerCancel}
+            >
               {visibleResults.map((item) => (
                 <div className="gallery-item" key={item.id}>
-                  <div className="before"><img src={item.before} alt={`Antes - ${item.title}`} /><span>ANTES</span></div>
-                  <div className="after"><img src={item.after} alt={`Depois - ${item.title}`} /> <span>DEPOIS</span></div>
+                  <div className="before"><img src={item.before} alt={`Antes - ${item.title}`} loading="lazy" decoding="async" /><span>ANTES</span></div>
+                  <div className="after"><img src={item.after} alt={`Depois - ${item.title}`} loading="lazy" decoding="async" /> <span>DEPOIS</span></div>
                   <div className="gallery-caption">{item.title}</div>
                 </div>
               ))}
             </div>
+            <p className="swipe-hint">Deslize para ver mais resultados</p>
             <p className="gallery-note">Resultados apresentados com autorização dos clientes.</p>
           </div>
         </section>
@@ -279,7 +323,7 @@ function App() {
 
       <footer className="footer">
         <div className="container footer-grid">
-          <div><button className="brand footer-brand" onClick={() => scrollTo("inicio")}><img src="./imagens/ber.png" alt="BernacLin" className="brand-mark" /></button><p>Elevate confidence. Enhance beauty.</p></div>
+          <div><button className="brand footer-brand" onClick={() => scrollTo("inicio")}><img src="./imagens/ber.png" alt="BernaClin" className="brand-mark" loading="lazy" decoding="async" /></button><p>Elevate confidence. Enhance beauty.</p></div>
           <div className="footer-links"><button onClick={() => scrollTo("servicos")}>Serviços</button><button onClick={() => scrollTo("sobre")}>Sobre Nós</button><button onClick={() => scrollTo("resultados")}>Resultados</button><button onClick={() => scrollTo("contato")}>Contato</button></div>
         </div>
         <div className="container copyright">© 2026 BernaClin | Harmonização e Estética Avançada. Todos os direitos reservados.</div>

@@ -24,14 +24,14 @@
     {
       "title": "Preenchimento de olheiras",
       "short": "Preenchimento de olheiras",
-      "image": "./imagens/preenchimento_orelhas.png",
+      "image": "./imagens/optimized/preenchimento_orelhas.jpg",
       "description": "Tratamento com ácido hialurônico focado em suavizar o sulco profundo das olheiras e atenuar a aparência de cansaço no olhar.",
       "ideal": "Indicado para quem busca uniformizar o relevo abaixo dos olhos e amenizar sombras profundas. Exige repouso relativo das expressões no dia da aplicação."
     },
     {
       "title": "Preenchimento malar",
       "short": "Preenchimento malar",
-      "image": "./imagens/malar.png",
+      "image": "./imagens/optimized/malar.jpg",
       "description": "Restaura o volume da região das maçãs do rosto, promovendo sustentação facial e um efeito de 'lifting' suave.",
       "ideal": "Ideal para repor o volume perdido com o envelhecimento e definir o contorno superior do rosto. Evite pressionar a área nos primeiros dias."
     },
@@ -45,7 +45,7 @@
     {
       "title": "Preenchimento mandíbula",
       "short": "Preenchimento mandíbula",
-      "image": "./imagens/mandibula.png",
+      "image": "./imagens/optimized/mandibula.jpg",
       "description": "Define e estrutura a linha da mandíbula, proporcionando maior ângulo, demarcação e separação entre o rosto e o pescoço.",
       "ideal": "Indicado para quem deseja um rosto mais estruturado e com ângulos bem definidos. Orienta-se não massagear rigorosamente a área tratada."
     },
@@ -66,7 +66,7 @@
     {
       "title": "Limpeza de pele profunda",
       "short": "Limpeza de pele profunda",
-      "image": "./imagens/L_pele.png",
+      "image": "./imagens/optimized/L_pele.jpg",
       "description": "Procedimento para remoção de cravos, miliuns e impurezas, desobstruindo os poros e promovendo a renovação celular.",
       "ideal": "Indicado para todos os tipos de pele para manter a saúde e o viço. Recomenda-se o uso rigoroso de protetor solar e evitar maquiagem pesada por 24h."
     },
@@ -80,14 +80,14 @@
     {
       "title": "Fios de PDO",
       "short": "Fios de PDO",
-      "image": "./imagens/fiosPDO.png",
+      "image": "./imagens/optimized/fiosPDO.jpg",
       "description": "Fios biodegradáveis aplicados sob a pele que promovem efeito de tração (lifting) e estimulam a produção intensa de colágeno.",
       "ideal": "Perfeito para combate à flacidez e sustentação dos tecidos faciais. Recomenda-se evitar atividades físicas intensas e movimentos faciais exagerados nos primeiros dias."
     },
     {
       "title": "Peeling químico",
       "short": "Peeling químico",
-      "image": "./imagens/quimico.png",
+      "image": "./imagens/optimized/quimico.jpg",
       "description": "Aplicação de ácidos específicos sobre a pele para promover a descamação controlada, clarear manchas e atenuar rugas finas.",
       "ideal": "Indicado para renovação celular profunda, melasma e marcas de acne. Indispensável o uso de protetor solar e não puxar as pelinhas que descamarem."
     },
@@ -129,7 +129,7 @@
     {
       "title": "Skinbooster hidratação profunda pele",
       "short": "Skinbooster hidratação profunda pele",
-      "image": "./imagens/Skinbooster.png",
+      "image": "./imagens/optimized/Skinbooster.jpg",
       "description": "Injeções de ácido hialurônico fluido que atuam nas camadas mais profundas da derme, entregando hidratação intensa, brilho e elasticidade.",
       "ideal": "Perfeito para peles desidratadas, opacas ou com linhas finas que não melhoram apenas com cremes tópicos. Garante viço imediato."
     },
@@ -143,28 +143,28 @@
     {
       "title": "Sculptra para flacidez facial",
       "short": "Sculptra para flacidez facial",
-      "image": "./imagens/flacidezFacial.png",
+      "image": "./imagens/optimized/flacidezFacial.jpg",
       "description": "Bioestimulador à base de ácido poli-L-láctico que estimula gradualmente a produção natural de colágeno, tratando a flacidez e reestruturando a pele.",
       "ideal": "Indicado para recuperação da firmeza facial a longo prazo, com resultados graduais e durabilidade de até 25 meses. Requer massagens locais orientadas pelo profissional."
     },
     {
       "title": "Bioestimulador de colágeno",
       "short": "Bioestimulador de colágeno",
-      "image": "./imagens/Bioestimulador.png",
+      "image": "./imagens/optimized/Bioestimulador.jpg",
       "description": "Substâncias injetáveis que ativam as células produtoras de colágeno no próprio organismo, devolvendo a densidade e o firmeza da pele.",
       "ideal": "Ideal para combater a flacidez e prevenir o envelhecimento precoce sem adicionar volume excessivo à face."
     },
     {
       "title": "Radiesse para flacidez facial",
       "short": "Radiesse para flacidez facial",
-      "image": "./imagens/Radiesse.png",
+      "image": "./imagens/optimized/Radiesse.jpg",
       "description": "Bioestimulador à base de hidroxiapatita de cálcio que promove um efeito lifting imediato suave e estimula o colágeno de forma contínua.",
       "ideal": "Excelente para restaurar a firmeza e densidade da pele, além de melhorar o contorno facial. Recomenda-se realizar as orientações pós-procedimento."
     },
     {
       "title": "Harmonização facial",
       "short": "Harmonização facial",
-      "image": "./imagens/harmonizacaoFacial.png",
+      "image": "./imagens/optimized/harmonizacaoFacial.jpg",
       "description": "Conjunto de procedimentos estéticos preenchedores e estruturadores combinados para equilibrar as proporções e valorizar a beleza natural do rosto.",
       "ideal": "Indicado para quem busca alinhar a simetria facial completa. O plano de aplicação é totalmente individualizado após avaliação detalhada."
     }
