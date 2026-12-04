@@ -1,0 +1,363 @@
+:root {
+    --bg-color: #FAFAFA;
+    --card-bg: #F3ECE7;
+    --accent-color: #E2D3C7;
+    --text-main: #2A2A2A;
+    --text-muted: #666666;
+    --primary-btn: #2A2A2A;
+    --primary-btn-text: #FFFFFF;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background-color: var(--primary-btn);
+    color: var(--primary-btn-text);
+    border-radius: 30px;
+    font-weight: 500;
+    transition: opacity 0.3s ease;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+/* Header */
+header {
+    padding: 20px 0;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    font-size: 14px;
+}
+
+/* Seção */
+.hero {
+    display: flex;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: 60px 0;
+}
+
+.hero-text h1 {
+    font-family: var(--font-heading);
+    font-size: 48px;
+    margin-bottom: 20px;
+    font-weight: 400;
+}
+
+.hero-texto quote {
+    display: block;
+    font-size: 16px;
+    color: var(--text-muted);
+    margin-top: 30px;
+    border-left: 2px solid var(--text-main);
+    padding-left: 15px;
+    font-style: italic;
+}
+
+.hero-image {
+    position: relative;
+    text-align: center;
+}
+
+.hero-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 20px;
+}
+
+/* Textos */
+.ticker-wrap {
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--accent-color);
+    padding: 12px 0;
+    white-space: nowrap;
+    margin: 40px 0;
+}
+
+.ticker {
+    display: inline-block;
+    animation: ticker 25s linear infinite;
+}
+
+.ticker-item {
+    display: inline-block;
+    padding: 0 20px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+@keyframes ticker {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+/* About */
+.about {
+    display: flex;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    padding: 60px 0;
+}
+
+.about-text h2 {
+    font-family: var(--font-heading);
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: var(--card-bg);
+    border-radius: 200px 20px 0 0;
+    padding: 20px;
+    text-align: center;
+}
+
+.about-image img {
+    max-width: 100%;
+    border-radius: 180px 100px 0 0;
+}
+
+/* Serviços */
+.services {
+    padding: 80px 0;
+    text-align: center;
+}
+
+.services h2 {
+    font-family: var(--font-heading);
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.services-sub {
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto 50px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    text-align: left;
+    padding: 20px;
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+}
+
+.service-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.service-card h3 {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+/* Cards comentários */
+.testimonials {
+    padding: 80px 0;
+    background-color: #F8F5F2;
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.testimonial-card {
+    background: #FFFFFF;
+    padding: 30px;
+    border-radius: 16px;
+    font-size: 14px;
+    color: var(--text-muted);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.stats-container {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    text-align: center;
+}
+
+.stat-number {
+    font-family: var(--font-heading);
+    font-size: 42px;
+    font-weight: 700;
+}
+
+.stat-label {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* Before / after */
+.before-after {
+    padding: 80px 0;
+    text-align: center;
+}
+
+.before-after h2 {
+    font-family: var(--font-heading);
+    font-size: 36px;
+    margin-bottom: 40px;
+}
+
+.comparison-slider {
+    max-width: 600px;
+    margin: 0 auto;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.comparison-slider img {
+    width: 100%;
+    display: block;
+}
+
+/* OFFERS */
+.offers {
+    padding: 80px 0;
+    text-align: center;
+}
+
+.offers h2 {
+    font-family: var(--font-heading);
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.offers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.offer-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+}
+
+.offer-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 120px 120px 0 0;
+    margin-bottom: 20px;
+}
+
+.offer-card h3 {
+    font-family: var(--font-heading);
+    font-size: 22px;
+}
+
+.offer-price {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 10px 0 15px;
+}
+
+/* FOOTER */
+footer {
+    background-color: var(--text-main);
+    color: #FFFFFF;
+    padding: 40px 0;
+    text-align: center;
+}
+
+footer .logo {
+    color: #FFFFFF;
+    margin-bottom: 20px;
+}
+
+/* RESPONSIVE DESIGN */
+ @media (max-width: 768px) {
+    .hero, .about, .testimonials-grid, .offers-grid {
+    grid-template-columns: 1fr;
+}
+
+.stats-container {
+    flex-direction: column;
+    gap: 30px;
+}
+
+.nav-links {
+    display: none;
+}
+ }
