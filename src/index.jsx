@@ -216,7 +216,7 @@ function App() {
             <div className="section-copy">
               <span className="section-kicker">NOSSA JORNADA</span>
               <h2>Beleza que valoriza <em>quem você é.</em></h2>
-              <p>Na BernaClin, estamos dedicados a realçar sua beleza natural e aumentar sua autoconfiança. Fundada por profissional experiente, nosso compromisso com a excelência nos tornou um destino de confiança para cuidados com a pele e bem-estar.</p>
+              <p>O Dr. Bernardo, está dedicado a realçar sua beleza natural e aumentar sua autoconfiança. Fundada por profissional experiente, nosso compromisso com a excelência nos tornou um destino de confiança para cuidados com a pele e bem-estar.</p>
               <div className="feature-list">
                 <div><b>01</b><span><strong>Anos de Experiência</strong>Aproveite nossos anos de experiência na indústria.</span></div>
                 <div><b>02</b><span><strong>Compromisso com a Excelência</strong>Serviços de alta qualidade com atenção aos detalhes.</span></div>
@@ -275,7 +275,7 @@ function App() {
                 <span className="section-kicker">TRANSFORMAÇÕES</span>
                 <h2>Antes e depois,<br/><em>resultados reais.</em></h2>
               </div>
-              <p>Na BernaClin, acreditamos no poder da transformação. Nosso compromisso em realçar a beleza natural e a confiança é exemplificado pelos resultados incríveis alcançados por nossos clientes.</p>
+              <p>O Dr. Bernardo, acredita no poder da transformação. Nosso compromisso em realçar a beleza natural e a confiança é exemplificado pelos resultados incríveis alcançados por nossos clientes.</p>
             </div>
             <div
               className="gallery"
@@ -299,7 +299,7 @@ function App() {
 
         <section className="section testimonials" id="depoimentos">
           <div className="container testimonial-layout">
-            <div><span className="section-kicker">DEPOIMENTOS</span><h2>Quem vive a experiência<br/><em>conta a história.</em></h2><p>Confira o que nossos clientes dizem sobre a experiência BernaClin.</p></div>
+            <div><span className="section-kicker">DEPOIMENTOS</span><h2>Quem vive a experiência<br/><em>conta a história.</em></h2><p>Confira o que nossos clientes dizem sobre a experiência com o Dr. Bernardo.</p></div>
             <div className="testimonial-card">
               <div className="stars">{[1,2,3,4,5].map(x => <Star key={x} size={17} fill="currentColor"/>)}</div>
               <blockquote>“{testimonials[testimonial][2]}”</blockquote>
@@ -323,10 +323,10 @@ function App() {
 
       <footer className="footer">
         <div className="container footer-grid">
-          <div><button className="brand footer-brand" onClick={() => scrollTo("inicio")}><img src="./imagens/ber.png" alt="BernaClin" className="brand-mark" loading="lazy" decoding="async" /></button><p>Elevate confidence. Enhance beauty.</p></div>
+          <div><button className="brand footer-brand" onClick={() => scrollTo("inicio")}><img src="./imagens/ber.png" alt="BernaClin" className="brand-mark" loading="lazy" decoding="async" /></button></div>
           <div className="footer-links"><button onClick={() => scrollTo("servicos")}>Serviços</button><button onClick={() => scrollTo("sobre")}>Sobre Nós</button><button onClick={() => scrollTo("resultados")}>Resultados</button><button onClick={() => scrollTo("contato")}>Contato</button></div>
         </div>
-        <div className="container copyright">© 2026 BernaClin | Harmonização e Estética Avançada. Todos os direitos reservados.</div>
+        <div className="container copyright">© 2026 Bernardo | Harmonização e Estética Avançada. Todos os direitos reservados.</div>
       </footer>
     </div>
   );
